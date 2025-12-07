@@ -1,6 +1,6 @@
 import csv
 from abc import ABC, abstractmethod
-from typing import Any, Dict, List
+from typing import List, Tuple
 
 from tabulate import tabulate
 
@@ -8,7 +8,7 @@ from tabulate import tabulate
 class Report(ABC):
     """Абстрактный класс отчетов."""
 
-    def __init__(self, data: List[Dict[str, Any]], headers: List[str]):
+    def __init__(self, data: List[Tuple[int, str, float]], headers: List[str]):
         self.data = data
         self.headers = headers
 
@@ -28,7 +28,7 @@ class TableReport(Report):
 
     def __init__(
         self,
-        data: List[Dict[str, Any]],
+        data: List[Tuple[int, str, float]],
         headers: List[str],
         tablefmt: str = "grid",
         floatfmt: str = ".2f"
@@ -39,6 +39,7 @@ class TableReport(Report):
 
     def create(self) -> str:
         """Создает табличный отчет."""
+        print(self.data)
         return tabulate(
             tabular_data=self.data,
             headers=self.headers,

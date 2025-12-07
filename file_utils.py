@@ -1,12 +1,12 @@
 """Обработка файлов."""
 import csv
-from typing import Any, Dict, List
+from typing import Dict, List
 
 from models import Engineer, Position, Skill, Team
 
 
 def csv_files_to_objects(
-    file_list: str,
+    file_list: list[str],
 ) -> List[Engineer]:
     """Прочитать данные и вернуть объекты списком."""
     positions: Dict[str, Position] = {}
@@ -61,20 +61,3 @@ def csv_files_to_objects(
             print(f'Ошибка при обработке файла {file_name}: {str(e)}.')
 
     return engineers
-
-
-def save_to_csv(
-    data: List[Any],
-    headers: List[str],
-    filename: str,
-):
-    """Сохранить в csv-файл."""
-    try:
-        with open(filename, mode='w', encoding='utf-8', newline='') as file:
-            writer = csv.writer(file)
-            writer.writerow(headers)
-            for row in data:
-                writer.writerow(row)
-        print(f'Результаты успешно сохранены в {filename}.')
-    except Exception as e:
-        print(f'Ошибка: {str(e)}')
