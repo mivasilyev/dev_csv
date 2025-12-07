@@ -39,7 +39,6 @@ class TableReport(Report):
 
     def create(self) -> str:
         """Создает табличный отчет."""
-        print(self.data)
         return tabulate(
             tabular_data=self.data,
             headers=self.headers,
